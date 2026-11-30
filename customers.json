@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "name": "Mark",
+    "email": "Mark@gmail.com",
+    "password": "$6$rounds=656000$rUMYa90PLJ5fKabX$Czv6LPOikFbODhzcm.KYKbYY5TaE8h73/rX8cbCL/3uydpHclldnUDfhZBmUm.bO8abgf9FSUCtnXjYXGj6He0"
+  },
+  {
+    "id": 0,
+    "name": "Marsh",
+    "email": "Marsh@gmail.com",
+    "password": "$6$rounds=656000$LxqNaK1nEkVN3YgZ$FIFgOteHV3CZd5FVqoNGR86Fgp2eycnmg.Q8uc38ikAgWBLKQHDdDUJ//x7XsvNE7c1TXg7Zzb4Y0kvAbxoVk1"
+  },
+  {
+    "id": 0,
+    "name": "Markh",
+    "email": "Markh@gmail.com",
+    "password": "$6$rounds=656000$PJrR14px7ZtTZBl0$FS2NjDC/rAir/0PZKlunOawLhHSOTrS7hciX3XUzVqeKkmNEPU1.5Jl66hKgucN0n3i1AXv03jWhXiOVAAthT0"
+  },
+  {
+    "id": 0,
+    "name": "Mast",
+    "email": "Markh@maskt.com",
+    "password": "$6$rounds=656000$sIOUigohzNvIAoWL$qx2KqTAJF1W15GJXKUK0ceqoP9nbf3wiNu7nW.mbgTGA.SEY9GkqjUhiIT4FOvaYcPxqSylLQ.2cgg.rPJ5bm/"
+  }
+]
