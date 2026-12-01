@@ -1,6 +1,4 @@
-from customer import Customer, Missing_name
-
-
+from customer import Customer
 
 def main():
     print("Welcome to MARK's ONLINE CAFE SHOP")
@@ -10,12 +8,12 @@ def main():
     email_counter = 0
     if login_option == "1":
 
-        name = ""
-        email = ""
-        password = ""
+        name = input("Name: ")
+        email = input("Email: ")
+        password = input("Password: ")
 
         
-        sign_up(name_counter,email_counter)
+        sign_up(name, email, password)
 
     else:
         print("You are Welcome!")
@@ -23,6 +21,8 @@ def main():
         print("Log in")
         name = input("Name: ")
         password = input("Password: ")
+
+        # login(name,password)
 
         if Customer.authenticate_user(name,password):
             print("is eligible")
@@ -36,7 +36,9 @@ def main():
                     return
 
 
-def sign_up(name_counter, email_counter, name, email):
+def sign_up(name, email, password):
+    name_counter = 0
+    email_counter = 0
     while True:
         if name_counter > 0 and email_counter > 0:
             name = input("Name: ")  #unique
@@ -48,16 +50,15 @@ def sign_up(name_counter, email_counter, name, email):
 
         match authenticate_name_and_email(name, email):
             case 3: 
-                print(f" Name: {name} already taken ")
+                print(f' Name: "{name}" already taken ')
                 name_counter+=1
                 continue
 
             case 2: 
-                print(f" Email: {email} already taken ")
+                print(f' Email: "{email}" already taken ')
                 email_counter+=1
                 continue
             case 4: 
-                password = input("Password: ")
                 if name:
                     register_new_user(name, email, password)
                 else: continue
@@ -68,6 +69,11 @@ def sign_up(name_counter, email_counter, name, email):
                     ...
                 else:
                     return
+            case 5:
+                # Invalid email
+                print("Email doesn't follow pattern e.g word@word.com")
+                email_counter+=1
+                continue
             case 1:
                 print(f"Name:{name} and Email:{email} already taken")
                 name_counter += 1
@@ -82,22 +88,19 @@ def authenticate_name_and_email(name,email):
     elif Customer.is_param_taken(name,"name"):
         return 3 # Name already taken 
     else:
-        return 4 # Both name and email are not taken.
+        if Customer.validate_email(email):
+            # Both name and email are not taken
+            return 4 # Valid Email
+        return 5 # Invalid email
 
 def register_new_user(name,email,password):
-    email_counter = 0
     while True:
         try:
-            if email_counter > 0:
-                sign_up(0,email_counter,)
-                Customer(name,email,password).save_customer_to_db()
-            else:
-                Customer(name,email,password).save_customer_to_db()
+            Customer(name,email,password).save_customer_to_db()
         except ValueError:
             print("Email doesn't follow pattern (word@word.com)")
-            email_counter+=1
-        except Missing_name:
-            print("Please enter your name. ")
+            
+            continue
 
         else: break
 

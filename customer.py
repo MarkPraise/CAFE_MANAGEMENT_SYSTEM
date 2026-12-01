@@ -2,8 +2,6 @@ import re
 from cryptography.fernet import Fernet
 import json
 
-class Missing_name(Exception):...
-
 class Customer:
     key = ""
     with open("SECRET_ENV.txt","rb") as file:
@@ -32,11 +30,18 @@ class Customer:
     
     @email.setter
     def email(self, email):
-        pattern = r"\w+@\w+\.com$"
-        if re.match(pattern,email):
+        if self.validate_email(email):
             self._email = email
         else:
             raise ValueError("The string is not an email")
+
+    @staticmethod
+    def validate_email(email):
+        pattern = r"\w+@\w+\.com$"
+        if re.match(pattern,email):
+             return True
+        else: return False
+        
         
     @property
     def password(self):
