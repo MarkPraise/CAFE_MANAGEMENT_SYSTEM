@@ -1,13 +1,20 @@
 import re
-from passlib.context import CryptContext
+from cryptography.fernet import Fernet
 import json
 
+class Missing_name(Exception):...
+
 class Customer:
+    key = ""
+    with open("SECRET_ENV.txt","rb") as file:
+        key = file.read().strip()
+
+    cipher = Fernet(key)
+
     def __init__(self,name,email,password):
         self.name = name
         self.email = email
         self.password = password
-        self.id = 0
 
     @property
     def name(self):
@@ -15,7 +22,9 @@ class Customer:
     
     @name.setter
     def name(self, name):
-        self._name = name
+        if name:
+            self._name = name
+        else: raise ValueError("Missing Name")
 
     @property
     def email(self):
@@ -39,18 +48,19 @@ class Customer:
             
             self._password = password
 
-    @staticmethod
-    def hashed_password(password):
-        context = CryptContext(schemes=["sha512_crypt"])
-        return context.hash(password)
+    @classmethod
+    def hashed_password(cls, password):
+        return cls.cipher.encrypt(password.encode())
 
-    @staticmethod
-    def is_user_already_a_customer(name,email):
+    @classmethod
+    def authenticate_user(cls,name,password):
         with open("customers.json","r") as file:
             try:
                 json_data = json.load(file)
-                return bool(list(filter(lambda user: user["name"] == name and user["email"] == email, json_data)))
+                
+                return bool(list(filter(lambda user: cls.cipher.decrypt(user["password"]).decode() == password and user["name"]== name,json_data)))
             except json.decoder.JSONDecodeError: return False
+
         
     @staticmethod
     def is_param_taken(value,param="name"):
@@ -64,7 +74,7 @@ class Customer:
     def save_customer_to_db(self):
         with open("customers.json","r+") as file:
 
-            customer = {"id":self.id,"name":self.name, "email":self.email, "password":self.password,}
+            customer = {"name":self.name, "email":self.email, "password":self.password.decode()}
             try:
                 customers = json.load(file)
                 
