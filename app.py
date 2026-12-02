@@ -2,7 +2,7 @@ from customer import Customer
 from order import Order
 import pandas as pd
 import numpy as np
-import json
+import datetime
 
 
 def main():
@@ -66,7 +66,7 @@ def place_an_order(name):
         elif choices:
             order = menu.loc[choices,].drop(["Description","Category","Available"],axis=1)
             order["qty"] = quantities
-            order["total"] = order["qty"] * order["Price"].astype("int")
+            order = get_order_total(order)
             Order(order.to_dict()).save_orders(name)
             return order
         else:
@@ -78,30 +78,22 @@ def get_order_total(order):
     order = order.reset_index(drop=True)
     return order
 
-def save_order(order,user):
-    with open("orders.json","r+") as file:
-        try:
-            orders = json.load(file)
-            print(orders)
-            file.truncate()
-            file.seek(0)
-            json.dump(orders.append({"id":number_of_orders(),"data":order}),file,indent = 2)
-        except json.decoder.JSONDecodeError:
-            json.dump([{"id":0, "name":user, "data":order.to_dict()}],file, indent = 2)
+def print_receipt(order,name):
+    print("We appreciate your patronage.")
+    print(f"Date: {datetime.date.today()}")
+    print(f"Name: {name}")
+    print(f"Amount: {Order.total_amount_spent(order)}")
 
-def number_of_orders():
-    with open("orders.json") as file:
-        return len(json.load(file))
+    print(order)
+
+
+
 
 def login(name, password):
    
     if Customer.authenticate_user(name, password):
         order = place_an_order(name)
-        print(order)
-        # total_per_item = get_order_total(order)
-        # # print(total_per_item)
-        # save_order(total_per_item, user = name)
-        # # total = np.sum(total_per_item["total"])
+        print_receipt(order, name)
         
 
     else:

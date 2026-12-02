@@ -1,5 +1,6 @@
 import datetime
 import json
+import numpy as np
 
 class Order:
     def __init__(self,order_items):
@@ -23,6 +24,10 @@ class Order:
             return 0
         except FileNotFoundError:
             return 0
+
+    @staticmethod
+    def total_amount_spent(order):
+        return np.sum(order["total"])
 
     def save_orders(self, user):
         with open("orders.json","r+") as file:
